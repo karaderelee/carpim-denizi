@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="55%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#0c4a6e"/>
+    </linearGradient>
+    <linearGradient id="fishBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+  </defs>
+  <rect width="192" height="192" rx="42" fill="url(#bg)"/>
+  <circle cx="42" cy="46" r="10" fill="rgba(255,255,255,0.35)"/>
+  <circle cx="58" cy="30" r="6" fill="rgba(255,255,255,0.28)"/>
+  <circle cx="152" cy="40" r="8" fill="rgba(255,255,255,0.3)"/>
+  <path d="M48 96 L22 68 Q30 96 22 124 Z" fill="#f97316" stroke="#fff7ed" stroke-width="4" stroke-linejoin="round"/>
+  <ellipse cx="104" cy="96" rx="54" ry="38" fill="url(#fishBody)" stroke="#fff7ed" stroke-width="5"/>
+  <path d="M92 59 Q104 96 92 133" stroke="#fff7ed" stroke-width="11" fill="none" stroke-linecap="round"/>
+  <path d="M118 62 Q128 96 118 130" stroke="#fff7ed" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <circle cx="136" cy="86" r="10" fill="#ffffff"/>
+  <circle cx="139" cy="86" r="5.5" fill="#0f172a"/>
+  <circle cx="141" cy="84" r="2" fill="#ffffff"/>
+  <path d="M138 106 Q146 112 152 104" stroke="#7c2d12" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+</svg>

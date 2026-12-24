@@ -1,0 +1,359 @@
+:root {
+  --ocean-deep: #022c4d;
+  --ocean-mid: #0369a1;
+  --ocean-bright: #38bdf8;
+  --coral: #fb7185;
+  --gold: #facc15;
+  --emerald: #22c55e;
+  --text-light: #f8fafc;
+  --font-display: 'Fredoka', 'Nunito', 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  font-family: var(--font-body);
+  color: var(--text-light);
+  background: linear-gradient(180deg, #0ea5e9 0%, #0369a1 50%, #082f49 100%);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+button {
+  font-family: var(--font-display);
+  cursor: pointer;
+  touch-action: manipulation;
+  border: none;
+  outline: none;
+}
+
+button:focus-visible {
+  outline: 3px solid #fde047;
+  outline-offset: 3px;
+}
+
+input {
+  font-family: var(--font-body);
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.name-input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 14px;
+  border: 2px solid rgba(186, 230, 253, 0.35);
+  background: rgba(15, 23, 42, 0.62);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 800;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.name-input::placeholder {
+  color: rgba(186, 230, 253, 0.6);
+  font-weight: 600;
+}
+
+.name-input:focus {
+  border-color: #fde047;
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.25);
+}
+
+/* Chunky tactile kid-friendly game buttons */
+.game-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  border-radius: 20px;
+  padding: 14px 24px;
+  font-size: clamp(1rem, 2.2vw, 1.25rem);
+  color: #ffffff;
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.28);
+  box-shadow:
+    0 6px 0 rgba(0, 0, 0, 0.28),
+    inset 0 2px 0 rgba(255, 255, 255, 0.38);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    filter 0.12s ease;
+}
+
+.game-btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 0 rgba(0, 0, 0, 0.28),
+    inset 0 2px 0 rgba(255, 255, 255, 0.42);
+}
+
+.game-btn:active {
+  transform: translateY(4px);
+  box-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.28),
+    inset 0 2px 0 rgba(255, 255, 255, 0.3);
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+}
+
+.btn-sky {
+  background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+}
+
+.btn-coral {
+  background: linear-gradient(180deg, #fb923c 0%, #ea580c 100%);
+}
+
+.btn-purple {
+  background: linear-gradient(180deg, #c084fc 0%, #9333ea 100%);
+}
+
+.btn-gold {
+  background: linear-gradient(180deg, #facc15 0%, #d97706 100%);
+}
+
+.btn-slate {
+  background: linear-gradient(180deg, #475569 0%, #1e293b 100%);
+}
+
+.btn-danger {
+  background: linear-gradient(180deg, #f87171 0%, #dc2626 100%);
+}
+
+.glass-panel {
+  background: rgba(7, 36, 66, 0.68);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 2px solid rgba(186, 230, 253, 0.28);
+  border-radius: 26px;
+  box-shadow: 0 18px 42px rgba(2, 20, 40, 0.42);
+}
+
+/* Menu animated ocean background */
+.ocean-screen {
+  position: relative;
+  min-height: 100dvh;
+  width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: radial-gradient(circle at 50% 0%, #38bdf8 0%, #0284c7 42%, #075985 78%, #022c4d 100%);
+}
+
+.ocean-bubbles-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.ocean-bubble {
+  position: absolute;
+  bottom: -60px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.72), rgba(186, 230, 253, 0.16));
+  border: 1.5px solid rgba(255, 255, 255, 0.42);
+  animation: riseBubble var(--dur, 10s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes riseBubble {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.7;
+  }
+  85% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-115vh) translateX(24px);
+    opacity: 0;
+  }
+}
+
+.menu-fish-swim {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.25;
+  animation: swimAcross var(--dur, 18s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes swimAcross {
+  0% {
+    transform: translateX(-140px) translateY(0);
+  }
+  50% {
+    transform: translateX(50vw) translateY(-18px);
+  }
+  100% {
+    transform: translateX(calc(100vw + 140px)) translateY(6px);
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.float-logo {
+  animation: floatSlow 3.6s ease-in-out infinite;
+}
+
+/* Reduced motion */
+.reduced-motion .ocean-bubble,
+.reduced-motion .menu-fish-swim,
+.reduced-motion .float-logo {
+  animation: none !important;
+}
+
+/* Game container */
+.game-stage-root {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.phaser-mount {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+/* HUD Overlays */
+.hud-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  pointer-events: none;
+  padding: max(8px, env(safe-area-inset-top)) 10px 0 10px;
+}
+
+.hud-interactive {
+  pointer-events: auto;
+}
+
+.question-pill {
+  background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
+  color: #0f172a;
+  border: 3px solid #facc15;
+  border-radius: 20px;
+  padding: 6px 18px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.35rem, 3.6vw, 2.5rem);
+  line-height: 1.1;
+  box-shadow: 0 6px 18px rgba(2, 20, 40, 0.35);
+  white-space: nowrap;
+}
+
+.timer-bar-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.55);
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.32);
+}
+
+.timer-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.1s linear, background-color 0.2s ease;
+}
+
+.stat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(7, 36, 66, 0.78);
+  border: 1.5px solid rgba(186, 230, 253, 0.35);
+  font-weight: 800;
+  font-size: clamp(0.82rem, 1.8vw, 1.05rem);
+  white-space: nowrap;
+}
+
+/* Modal backdrop */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(2, 20, 40, 0.72);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+/* Responsive grid helpers */
+.chapters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .chapters-grid {
+    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+    gap: 16px;
+  }
+}
+
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(2, 44, 77, 0.4);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(125, 211, 252, 0.45);
+  border-radius: 999px;
+}
